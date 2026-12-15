@@ -1,22 +1,19 @@
-"""One Line: The Funniest Reason You Are Running Late Today.
+"""Print a one-line excuse for running late in the morning.
 
-Prints the line and writes it to entry.txt in MAKEFUN_OUTPUT_DIR.
+The alarm did its job perfectly; the delay came afterwards,
+from an entirely unnecessary internal debate about trusting it.
 """
 
-import os
-
-LINE = 'My alarm went off on time; I just held a full committee meeting about whether to believe it.'
+# The committee reached no decision, which was the decision.
+COMMITTEE_MINUTES = (
+    "My alarm went off on time; I just held a full committee meeting "
+    "about whether to believe it."
+)
 
 
 def main() -> None:
-    print(LINE)
-    try:
-        out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-        os.makedirs(out_dir, exist_ok=True)
-        with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-            f.write(LINE + "\n")
-    except OSError:
-        pass
+    """Write the committee minutes to standard output, exactly once."""
+    print(COMMITTEE_MINUTES)
 
 
 if __name__ == "__main__":
